@@ -1,0 +1,49 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+struct node{
+    int data;
+    struct node *next;
+
+}*first=NULL;
+void create(int a[],int n){
+    struct node *t,*last;
+    first=malloc(sizeof(struct node));
+    first->data=a[0];
+    first->next=NULL;
+    last=first;
+    for(int i=1;i<n;i++){
+        t=malloc(sizeof(struct node));
+        t->data=a[i];
+        t->next=NULL;
+        last->next=t;
+        last=t;
+    }
+}
+void display(struct node*p){
+    while(p!=NULL){
+        printf("%d ", p->data);
+        p=p->next;
+
+    }
+    printf("\n");
+}
+void linsert(int x){
+    struct node *p,*t;
+    t->data=x;
+    //t->next=NULL;
+    p=first;
+    while(p!=NULL){
+        p=p->next;
+        if(p->next==NULL)
+        p->next=t;
+       
+    }
+
+}
+int main(){
+    int a[5]={10,20,30,40,50};
+    create(a,5);
+    linsert(51);
+    display(first);
+}
